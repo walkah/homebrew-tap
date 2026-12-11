@@ -22,7 +22,9 @@ class Caddy < Formula
     revision = build.head? ? version.commit : "v#{version}"
 
     resource("xcaddy").stage do
-      system "go", "run", "cmd/xcaddy/main.go", "build", revision, "--with", "github.com/caddy-dns/cloudflare", "--output", bin/"caddy"
+      system "go", "run", "cmd/xcaddy/main.go", "build", revision,
+        "--with", "github.com/caddy-dns/cloudflare",
+        "--output", bin/"caddy"
     end
 
     generate_completions_from_executable("go", "run", "cmd/caddy/main.go", "completion")
