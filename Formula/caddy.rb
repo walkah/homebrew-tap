@@ -6,6 +6,12 @@ class Caddy < Formula
   license "Apache-2.0"
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
+  bottle do
+    root_url "https://github.com/walkah/homebrew-tap/releases/download/caddy-2.11.9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "955b367294a5160b1a795be94c53807171d0883b0ee48cd3ee7f5079df055593"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "fbc268ef482ec61e443527f7b8db13f29b3baca4f74cad7500dcb09179261711"
+  end
+
   depends_on "go" => :build
 
   resource "xcaddy" do
